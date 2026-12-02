@@ -1,28 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <record id="view_equipo_prestamos_equipo_list" model="ir.ui.view">
-        <field name="name">equipo.prestamos.equipo.list</field>
+    <record id="equipo_prestamos_equipo_view_list" model="ir.ui.view">
+        <field name="name">equipo.prestamos.equipo.view.list</field>
         <field name="model">equipo.prestamos.equipo</field>
         <field name="arch" type="xml">
-            <list>
-                <field name="name"/>
+            <list string="Equipos"
+                  decoration-success="estado == 'disponible'"
+                  decoration-muted="estado == 'prestado'"
+                  decoration-warning="estado == 'mantenimiento'">
                 <field name="codigo"/>
+                <field name="name"/>
                 <field name="categoria"/>
-                <field name="estado"/>
+                <field name="estado" widget="badge"/>
             </list>
         </field>
     </record>
 
-    <record id="view_equipo_prestamos_equipo_form" model="ir.ui.view">
-        <field name="name">equipo.prestamos.equipo.form</field>
+    <record id="equipo_prestamos_equipo_view_form" model="ir.ui.view">
+        <field name="name">equipo.prestamos.equipo.view.form</field>
         <field name="model">equipo.prestamos.equipo</field>
         <field name="arch" type="xml">
-            <form>
+            <form string="Equipo">
                 <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Ej. Laptop Dell Latitude 5440"/>
+                        </h1>
+                    </div>
                     <group>
-                        <field name="name"/>
-                        <field name="codigo"/>
-                        <field name="categoria"/>
-                        <field name="estado"/>
+                        <group>
+                            <field name="codigo" placeholder="EQ-0001"/>
+                        </group>
+                        <group>
+                            <field name="categoria"/>
+                            <field name="estado"/>
+                        </group>
                     </group>
                 </sheet>
             </form>
@@ -33,6 +46,15 @@
         <field name="name">Equipos</field>
         <field name="res_model">equipo.prestamos.equipo</field>
         <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea tu primer equipo para empezar a gestionar préstamos.
+            </p>
+            <p>
+                Un equipo es cualquier objeto prestable: una laptop,
+                un proyector, una cámara.
+            </p>
+        </field>
     </record>
 
     <record id="view_equipo_marcas_list" model="ir.ui.view">
@@ -69,12 +91,64 @@
         <field name="view_mode">list,form</field>
     </record>
 
-    <menuitem id="menu_equipo_prestamos_root" name="Préstamo de equipos"
+    <menuitem id="menu_equipo_prestamos_root" name="Préstamos de Equipos"
               sequence="50"/>
-    <menuitem id="menu_equipo_prestamos_equipos" name="Equipos"
+    <menuitem id="menu_equipo_prestamos_equipo" name="Equipos"
               parent="menu_equipo_prestamos_root"
               action="action_equipo_prestamos_equipo" sequence="10"/>
     <menuitem id="menu_equipo_prestamos_marcas" name="Marcas"
               parent="menu_equipo_prestamos_root"
               action="action_equipo_marcas" sequence="20"/>
+
+    <record id="view_biblioteca_libro_list" model="ir.ui.view">
+        <field name="name">biblioteca.libro.list</field>
+        <field name="model">biblioteca.libro</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="autor"/>
+                <field name="isbn"/>
+                <field name="categoria"/>
+                <field name="ejemplares_totales"/>
+                <field name="ejemplares_disponibles"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_biblioteca_libro_form" model="ir.ui.view">
+        <field name="name">biblioteca.libro.form</field>
+        <field name="model">biblioteca.libro</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="autor"/>
+                            <field name="isbn"/>
+                            <field name="categoria"/>
+                        </group>
+                        <group>
+                            <field name="editorial"/>
+                            <field name="anio_publicacion"/>
+                            <field name="ejemplares_totales"/>
+                            <field name="ejemplares_disponibles"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_biblioteca_libros" model="ir.actions.act_window">
+        <field name="name">Libros</field>
+        <field name="res_model">biblioteca.libro</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_control_biblioteca_root" name="Control de biblioteca"
+              sequence="60"/>
+    <menuitem id="menu_control_biblioteca_libros" name="Libros"
+              parent="menu_control_biblioteca_root"
+              action="action_biblioteca_libros" sequence="10"/>
 </odoo>
