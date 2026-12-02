@@ -1,7 +1,7 @@
 {
-    'name': 'Equipos para préstamo',
-    'summary': 'Gestiona equipos disponibles para préstamo y sus marcas.',
-    'description': 'Registra equipos, categorías, estados y marcas.',
+    'name': 'Equipos y biblioteca',
+    'summary': 'Gestiona equipos y libros.',
+    'description': 'Registra equipos y administra el catálogo de libros.',
     'author': 'Nicolas Fernando Romero Giler',
     'category': 'Services',
     'version': '1.0.0',
