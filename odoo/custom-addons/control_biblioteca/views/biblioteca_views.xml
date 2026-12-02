@@ -1,0 +1,169 @@
+<odoo>
+    <record id="view_biblioteca_libro_list" model="ir.ui.view">
+        <field name="name">biblioteca.libro.list</field>
+        <field name="model">biblioteca.libro</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="autor"/>
+                <field name="isbn"/>
+                <field name="categoria"/>
+                <field name="ejemplares_totales"/>
+                <field name="ejemplares_disponibles"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_biblioteca_libro_form" model="ir.ui.view">
+        <field name="name">biblioteca.libro.form</field>
+        <field name="model">biblioteca.libro</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="autor"/>
+                            <field name="isbn"/>
+                            <field name="categoria"/>
+                        </group>
+                        <group>
+                            <field name="editorial"/>
+                            <field name="anio_publicacion"/>
+                            <field name="ejemplares_totales"/>
+                            <field name="ejemplares_disponibles"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Préstamos">
+                            <field name="prestamo_ids">
+                                <list>
+                                    <field name="socio_id"/>
+                                    <field name="fecha_prestamo"/>
+                                    <field name="fecha_limite"/>
+                                    <field name="estado"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_biblioteca_libros" model="ir.actions.act_window">
+        <field name="name">Libros</field>
+        <field name="res_model">biblioteca.libro</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_biblioteca_socio_list" model="ir.ui.view">
+        <field name="name">biblioteca.socio.list</field>
+        <field name="model">biblioteca.socio</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="documento"/>
+                <field name="email"/>
+                <field name="telefono"/>
+                <field name="fecha_alta"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_biblioteca_socio_form" model="ir.ui.view">
+        <field name="name">biblioteca.socio.form</field>
+        <field name="model">biblioteca.socio</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="documento"/>
+                        <field name="email"/>
+                        <field name="telefono"/>
+                        <field name="fecha_alta"/>
+                        <field name="active"/>
+                    </group>
+                    <notebook>
+                        <page string="Préstamos">
+                            <field name="prestamo_ids">
+                                <list>
+                                    <field name="libro_id"/>
+                                    <field name="fecha_prestamo"/>
+                                    <field name="fecha_limite"/>
+                                    <field name="estado"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_biblioteca_socios" model="ir.actions.act_window">
+        <field name="name">Socios</field>
+        <field name="res_model">biblioteca.socio</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_biblioteca_prestamo_list" model="ir.ui.view">
+        <field name="name">biblioteca.prestamo.list</field>
+        <field name="model">biblioteca.prestamo</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="libro_id"/>
+                <field name="socio_id"/>
+                <field name="fecha_prestamo"/>
+                <field name="fecha_limite"/>
+                <field name="fecha_devolucion"/>
+                <field name="estado"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_biblioteca_prestamo_form" model="ir.ui.view">
+        <field name="name">biblioteca.prestamo.form</field>
+        <field name="model">biblioteca.prestamo</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_marcar_devuelto" type="object"
+                            string="Registrar devolución" class="btn-primary"
+                            invisible="estado != 'prestado'"/>
+                    <field name="estado" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="libro_id"/>
+                        <field name="socio_id"/>
+                        <field name="fecha_prestamo"/>
+                        <field name="fecha_limite"/>
+                        <field name="fecha_devolucion"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_biblioteca_prestamos" model="ir.actions.act_window">
+        <field name="name">Préstamos</field>
+        <field name="res_model">biblioteca.prestamo</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_control_biblioteca_root" name="Control de biblioteca"
+              sequence="60"/>
+    <menuitem id="menu_control_biblioteca_libros" name="Libros"
+              parent="menu_control_biblioteca_root"
+              action="action_biblioteca_libros" sequence="10"/>
+    <menuitem id="menu_control_biblioteca_socios" name="Socios"
+              parent="menu_control_biblioteca_root"
+              action="action_biblioteca_socios" sequence="20"/>
+    <menuitem id="menu_control_biblioteca_prestamos" name="Préstamos"
+              parent="menu_control_biblioteca_root"
+              action="action_biblioteca_prestamos" sequence="30"/>
+</odoo>
